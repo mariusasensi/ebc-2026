@@ -1,0 +1,17 @@
+# Pàgina de Memory Alpha: https://memory-alpha.<tailnet>.ts.net/page/ebc/ (pública, sense PIN).
+# Al NAS: scripts/deploy-nas.sh, o a mà `docker compose up -d --build` a /volume1/docker/page-ebc.
+services:
+  page-ebc:
+    build: .
+    container_name: page-ebc
+    restart: unless-stopped
+    networks: [memory-alpha]
+    labels:
+      ma.slug: ebc
+      ma.title: "Camp Base de l’Everest · 2026"
+      ma.desc: "13 dies de Lukla a l’EBC: mapa, fotos, GPX i PDF"
+      ma.order: "20"
+      ma.access: public
+networks:
+  memory-alpha:
+    external: true
